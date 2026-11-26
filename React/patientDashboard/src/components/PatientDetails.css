@@ -1,0 +1,234 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.patient-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 750px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  animation: modalOpen 0.25s ease;
+  color: #222;
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.modal-header p {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.close-btn {
+  border: none;
+  background: #f1f1f1;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Patient Profile */
+
+.patient-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #f8f9fc;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.patient-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e5e7ff;
+  color: #5145cd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.patient-profile h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.patient-profile p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #777;
+}
+
+.status-badge {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.inactive {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Details Sections */
+
+.details-section {
+  margin-bottom: 25px;
+}
+
+.details-section h3,
+.status-section h3 {
+  font-size: 16px;
+  margin: 0 0 15px;
+  color: #333;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.details-grid label,
+.full-detail label {
+  font-size: 12px;
+  color: #888;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.details-grid p,
+.full-detail p {
+  font-size: 14px;
+  margin: 0;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.full-detail {
+  margin-top: 18px;
+}
+
+.full-detail ul {
+  padding-left: 20px;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* Status Section */
+
+.status-section {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.status-section h3 {
+  margin-bottom: 5px;
+}
+
+.status-section p {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+.status-toggle {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.make-inactive {
+  background: #dc2626;
+}
+
+.make-active {
+  background: #16a34a;
+}
+
+.status-toggle:hover {
+  opacity: 0.85;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  .patient-modal {
+    padding: 18px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .patient-profile {
+    flex-wrap: wrap;
+  }
+
+  .status-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-toggle {
+    width: 100%;
+  }
+}

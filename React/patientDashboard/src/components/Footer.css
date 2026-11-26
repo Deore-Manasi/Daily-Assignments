@@ -1,0 +1,9 @@
+.footer {
+  background-color: #5e575761;
+  color: #190303;
+  font-size: large;
+
+  text-align: center; /* centers the text horizontally */
+  padding: 63px;
+  height: 150px;
+}

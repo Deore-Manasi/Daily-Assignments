@@ -1,0 +1,86 @@
+.search-filter-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+/* Search Box */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 2px solid #5688ec8f;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #2563eb;
+}
+
+.search-icon {
+  font-size: 22px;
+  color: #1e293b;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: transparent;
+}
+
+.search-box input::placeholder {
+  color: #32363b;
+}
+
+/* Filter Box */
+
+.filter-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border: 2px solid #5688ec8f;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.filter-icon {
+  font-size: 20px;
+  color: #1e293b;
+}
+
+.filter-box select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+
+@media (max-width: 500px) {
+  .search-filter-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box,
+  .filter-box {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

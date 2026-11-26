@@ -1,0 +1,78 @@
+.navbar {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 15px;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.navbar-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+
+/* each stat becomes a small pill */
+.navbar-stats span {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.navbar-stats span:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* colored dots for Active / Inactive */
+.navbar-stats span:nth-child(2)::before,
+.navbar-stats span:nth-child(3)::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.navbar-stats span:nth-child(2)::before {
+  background: #4ade80; /* green for Active */
+}
+
+.navbar-stats span:nth-child(3)::before {
+  background: #f87171; /* red for Inactive */
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 16px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .navbar-stats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

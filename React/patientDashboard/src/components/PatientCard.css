@@ -1,0 +1,155 @@
+.patient-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.patient-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- Header ---------- */
+.patient-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.patient-card__info {
+  flex: 1;
+  min-width: 0; /* lets long names truncate instead of overflowing */
+}
+
+.patient-card__name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.patient-card__meta {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* ---------- Status badge ---------- */
+.patient-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.patient-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.patient-card__status--active {
+  background: #dcfce7;
+  color: #15803d;
+}
+.patient-card__status--active .patient-card__dot {
+  background: #22c55e;
+}
+
+.patient-card__status--inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.patient-card__status--inactive .patient-card__dot {
+  background: #ef4444;
+}
+
+/* ---------- Body ---------- */
+.patient-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.patient-card__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.patient-card__label {
+  color: #64748b;
+}
+
+.patient-card__value {
+  color: #0f172a;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ---------- Footer buttons ---------- */
+.patient-card__footer {
+  display: flex;
+  gap: 10px;
+}
+
+.patient-card__btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.patient-card__btn--primary {
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid #2563eb;
+}
+.patient-card__btn--primary:hover {
+  background: #1e40af;
+}
+
+.patient-card__btn--outline {
+  background: transparent;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+.patient-card__btn--outline:hover {
+  background: #eff6ff;
+}
