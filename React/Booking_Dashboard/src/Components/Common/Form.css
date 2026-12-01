@@ -1,0 +1,192 @@
+/* Background overlay */
+.common-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(24, 18, 42, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+/* Form card */
+.common-form-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+
+  box-shadow: 0 20px 60px rgba(25, 15, 50, 0.2);
+
+  animation: formSlideIn 0.25s ease-out;
+}
+
+/* Header */
+.common-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeaf5;
+}
+
+.common-form-header h2 {
+  margin: 0;
+  color: #30234a;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.common-form-header button {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #f3effb;
+  color: #7352b5;
+
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.common-form-header button:hover {
+  background: #e8defa;
+  color: #55348f;
+}
+
+/* Form layout */
+.common-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Individual field */
+.common-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.common-form-group label {
+  color: #4b4160;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.common-form-group input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  border: 1px solid #e3ddec;
+  border-radius: 9px;
+
+  background: #fcfbfe;
+  color: #30234a;
+
+  font-size: 14px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.common-form-group input::placeholder {
+  color: #aaa1b8;
+}
+
+.common-form-group input:focus {
+  border-color: #8964cb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(137, 100, 203, 0.12);
+}
+
+/* Action buttons */
+.common-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeaf5;
+}
+
+.common-form-actions button {
+  padding: 11px 22px;
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+/* Cancel */
+.common-form-actions button[type="button"] {
+  border: 1px solid #e3ddec;
+  background: #ffffff;
+  color: #685c79;
+}
+
+.common-form-actions button[type="button"]:hover {
+  background: #f7f4fb;
+}
+
+/* Submit */
+.common-form-actions button[type="submit"] {
+  border: none;
+  background: #7952bd;
+  color: #ffffff;
+}
+
+.common-form-actions button[type="submit"]:hover {
+  background: #62409f;
+  box-shadow: 0 4px 12px rgba(98, 64, 159, 0.2);
+}
+
+/* Animation */
+@keyframes formSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .common-form-card {
+    padding: 20px;
+  }
+
+  .common-form-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .common-form-header h2 {
+    font-size: 19px;
+  }
+}
