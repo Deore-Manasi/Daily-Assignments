@@ -1,0 +1,160 @@
+/* Main Page */
+.appointments-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Page Header */
+.appointments-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.appointments-page .page-header h1 {
+  font-size: 26px;
+  color: #4c1d95;
+  margin-bottom: 7px;
+}
+
+.appointments-page .page-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Book Appointment Button */
+.book-appointment-btn {
+  background: linear-gradient(110deg, #6d28d9, #9333ea);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.book-appointment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(109, 40, 217, 0.2);
+}
+
+.book-appointment-btn:active {
+  transform: translateY(0);
+}
+
+/* Appointment Statistics */
+.appointment-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.appointment-stat-card {
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(76, 29, 149, 0.04);
+  transition: all 0.3s ease;
+}
+
+.appointment-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(76, 29, 149, 0.08);
+}
+
+.appointment-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.appointment-stat-card h2 {
+  color: #4c1d95;
+  font-size: 26px;
+  margin: 12px 0 5px;
+}
+
+/* Appointment List Section */
+.appointment-list-section {
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+}
+
+/* List Header */
+.appointment-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.appointment-list-header h2 {
+  color: #4c1d95;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.appointment-list-header p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Search Input */
+.appointment-list-header input {
+  width: 250px;
+  padding: 11px 14px;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  color: #334155;
+  transition: all 0.3s ease;
+}
+
+.appointment-list-header input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08);
+}
+
+.appointment-list-header input::placeholder {
+  color: #a1a1aa;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .appointment-stats {
+    gap: 12px;
+  }
+
+  .appointment-stat-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .appointment-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .appointments-page .page-header,
+  .appointment-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .book-appointment-btn {
+    width: 100%;
+  }
+
+  .appointment-list-header input {
+    width: 100%;
+  }
+}
