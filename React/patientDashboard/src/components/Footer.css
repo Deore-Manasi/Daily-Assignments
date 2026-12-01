@@ -1,8 +1,7 @@
 .footer {
-  background-color: #5e575761;
-  color: #190303;
-  font-size: large;
-
+  color: #f8f4f4;
+  font-size: 20px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
   text-align: center; /* centers the text horizontally */
   padding: 63px;
   height: 150px;
