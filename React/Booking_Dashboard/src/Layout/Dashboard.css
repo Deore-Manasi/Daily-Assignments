@@ -1,0 +1,23 @@
+.dashboard-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f7ff;
+}
+
+.dashboard-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  background-color: #f8f7ff;
+  overflow-y: auto;
+  margin-left: 5px;
+  margin-top: 5px;
+  border-radius: 10px;
+}

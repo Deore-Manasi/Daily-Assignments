@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.navbar {
+  width: 99%;
+  height: 75px;
+  margin: 0 auto;
+  margin-top: 5px;
+  background: linear-gradient(110deg, #4c1d95, #6d28d9, #9333ea);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 3px 12px rgba(76, 29, 149, 0.18);
+}
+
+/* Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.logo-text h2 {
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.logo-text span {
+  color: #e9d5ff;
+  font-size: 11px;
+}
+
+/* Right Section */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Search */
+.navbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+
+  padding: 10px 14px;
+  width: 300px;
+}
+
+.navbar-search span {
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.navbar-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+
+  width: 100%;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.navbar-search input::placeholder {
+  color: #e9d5ff;
+}
+
+/* Notifications */
+.notification-btn {
+  position: relative;
+
+  background: none;
+  border: none;
+  font-size: 23px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 8px;
+  height: 8px;
+
+  background-color: #fda4af;
+  border-radius: 50%;
+}
+
+/* Profile */
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+
+  background: #ede9fe;
+  color: #6d28d9;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.profile-info h4 {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.profile-info span {
+  color: #e9d5ff;
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 15px;
+  }
+
+  .navbar-search {
+    display: none;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 15px;
+  }
+}
