@@ -31,18 +31,39 @@
   border-bottom: 1px solid #f1f0f5;
 }
 
+/* Normal rows */
 .common-table tbody tr {
-  transition: background 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+/* Hover effect */
 .common-table tbody tr:hover {
-  background: #faf9ff;
+  background-color: #f5f0fc;
 }
 
+/* Clickable row */
+.clickable-row {
+  cursor: pointer;
+}
+
+/* Delete highlight */
+.common-table tbody tr.delete-highlight {
+  background-color: #fee2e2 !important;
+  box-shadow: inset 0 0 0 2px #dc2626;
+}
+
+.common-table tbody tr.delete-highlight td {
+  color: #b91c1c !important;
+}
+
+/* Last row */
 .common-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+/* Empty state */
 .empty-table {
   text-align: center;
   padding: 35px 15px !important;

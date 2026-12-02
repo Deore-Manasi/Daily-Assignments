@@ -43,6 +43,7 @@ function PatientsPage() {
   const [showForm, setShowForm] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [highlightedRowId, setHighlightedRowId] = useState<number | null>(null);
 
   const [patients, setPatients] = useState<Patient[]>(() => {
     const storedPatients = localStorage.getItem("patients");
@@ -51,7 +52,7 @@ function PatientsPage() {
   });
 
   const [loading, setLoading] = useState(true);
-
+  //Adding patient
   const handleAddPatient = (formData: Record<string, string>) => {
     const newPatient: Patient = {
       id: Math.max(0, ...patients.map((patient) => patient.id)) + 1,
@@ -90,7 +91,7 @@ function PatientsPage() {
 
     setShowForm(false);
   };
-
+  //Api call for the data
   useEffect(() => {
     const initializePatients = async () => {
       const storedPatients = localStorage.getItem("patients");
@@ -124,6 +125,27 @@ function PatientsPage() {
     patient.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
+  //Delete patient
+
+  const handleDeletePatient = (patientId: number) => {
+    setHighlightedRowId(patientId);
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this patient?",
+    );
+
+    if (confirmDelete) {
+      const updatedPatients = patients.filter(
+        (patient) => patient.id !== patientId,
+      );
+
+      setPatients(updatedPatients);
+
+      localStorage.setItem("patients", JSON.stringify(updatedPatients));
+    }
+
+    setHighlightedRowId(null);
+  };
   return (
     <div className="patients-page">
       {/* Page Header */}
@@ -193,6 +215,8 @@ function PatientsPage() {
               data={filteredPatients}
               getRowKey={(patient) => patient.id}
               emptyMessage="No patients available."
+              onRowDoubleClick={(patient) => handleDeletePatient(patient.id)}
+              highlightedRowKey={highlightedRowId}
             />
           )}
         </div>

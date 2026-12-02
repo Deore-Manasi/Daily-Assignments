@@ -14,6 +14,8 @@ interface TableProps<T> {
   data: T[];
   getRowKey: (row: T) => string | number;
   emptyMessage?: string;
+  onRowDoubleClick?: (row: T) => void;
+  highlightedRowKey?: string | number | null;
 }
 
 function Table<T extends object>({
@@ -21,6 +23,8 @@ function Table<T extends object>({
   data,
   getRowKey,
   emptyMessage = "No records found.",
+  onRowDoubleClick,
+  highlightedRowKey,
 }: TableProps<T>) {
   return (
     <div className="common-table-wrapper">
@@ -36,7 +40,14 @@ function Table<T extends object>({
         <tbody>
           {data.length > 0 ? (
             data.map((row) => (
-              <tr key={getRowKey(row)}>
+              <tr
+                key={getRowKey(row)}
+                onDoubleClick={() => onRowDoubleClick?.(row)}
+                className={`
+                 ${onRowDoubleClick ? "clickable-row" : ""}
+                 ${highlightedRowKey === getRowKey(row) ? "delete-highlight" : ""}
+               `}
+              >
                 {columns.map((column) => (
                   <td key={String(column.accessor)}>
                     {column.render
