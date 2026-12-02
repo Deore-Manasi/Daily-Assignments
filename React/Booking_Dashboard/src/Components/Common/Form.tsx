@@ -4,9 +4,15 @@ import "./Form.css";
 export interface FormField {
   name: string;
   label: string;
-  type: "text" | "email" | "tel" | "date" | "time" | "number";
+  type: "text" | "email" | "tel" | "date" | "time" | "number" | "select";
+
   placeholder?: string;
   required?: boolean;
+
+  options?: {
+    label: string;
+    value: string;
+  }[];
 }
 
 interface CommonFormProps {
@@ -48,17 +54,37 @@ function CommonForm({ title, fields, onClose, onSubmit }: CommonFormProps) {
               <div className="common-form-group" key={field.name}>
                 <label htmlFor={field.name}>{field.label}</label>
 
-                <input
-                  id={field.name}
-                  name={field.name}
-                  type={field.type}
-                  placeholder={field.placeholder}
-                  required={field.required}
-                  value={formData[field.name] ?? ""}
-                  onChange={(event) =>
-                    handleChange(field.name, event.target.value)
-                  }
-                />
+                {field.type === "select" ? (
+                  <select
+                    id={field.name}
+                    name={field.name}
+                    required={field.required}
+                    value={formData[field.name] ?? ""}
+                    onChange={(event) =>
+                      handleChange(field.name, event.target.value)
+                    }
+                  >
+                    <option value="">Select {field.label}</option>
+
+                    {field.options?.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id={field.name}
+                    name={field.name}
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    required={field.required}
+                    value={formData[field.name] ?? ""}
+                    onChange={(event) =>
+                      handleChange(field.name, event.target.value)
+                    }
+                  />
+                )}
               </div>
             ))}
           </div>

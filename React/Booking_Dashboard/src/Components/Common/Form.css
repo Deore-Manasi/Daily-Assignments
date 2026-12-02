@@ -162,6 +162,23 @@
   box-shadow: 0 4px 12px rgba(98, 64, 159, 0.2);
 }
 
+.common-form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #e3ddec;
+  border-radius: 9px;
+  background: #fcfbfe;
+  color: #30234a;
+  font-size: 14px;
+  outline: none;
+}
+
+.common-form-group select:focus {
+  border-color: #8964cb;
+  box-shadow: 0 0 0 3px rgba(137, 100, 203, 0.12);
+}
+
 /* Animation */
 @keyframes formSlideIn {
   from {
